@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Engineering Marvels of Swarajya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="theme-color" content="#0b0b0d" />
+  </head>
+  <body>
+    <div id="loading" class="loading" aria-hidden="false">
+      <div class="loading__inner">
+        <div class="flag" role="img" aria-label="Maratha flag animation"></div>
+        <div class="loading__title">Swarajya Experience</div>
+        <div class="loading__subtitle">Preparing the fortifications…</div>
+        <div class="loading__progress" aria-label="Loading">
+          <div class="loading__bar" id="loadingBar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-grain" aria-hidden="true"></div>
+    <div class="bg-ornament" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#hero">
+        <span class="brand__crest" aria-hidden="true"></span>
+        <span class="brand__text">Swarajya Engineering</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__link" href="#forts">Forts</a>
+        <a class="nav__link" href="#water">Water</a>
+        <a class="nav__link" href="#food">Food</a>
+        <a class="nav__link" href="#timeline">Timeline</a>
+        <a class="nav__link" href="#map">Map</a>
+        <a class="nav__link" href="#gallery">Gallery</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="Toggle ambience">
+          <span class="icon-btn__dot" aria-hidden="true"></span>
+          <span class="icon-btn__text">Ambience</span>
+        </button>
+        <button class="icon-btn" id="themePulse" type="button" aria-label="Cinematic pulse">
+          <span class="icon-btn__text">Pulse</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="hero" aria-label="Hero">
+        <div class="hero__bg" aria-hidden="true">
+          <div class="hero__parallax" data-parallax>
+            <img
+              class="hero__img"
+              src="https://upload.wikimedia.org/wikipedia/commons/9/93/Raigad_Fort-Rigad.JPG"
+              alt=""
+              loading="eager"
+            />
+          </div>
+          <div class="hero__shade" aria-hidden="true"></div>
+        </div>
+
+        <div class="container hero__content">
+          <div class="kicker" data-reveal>स्वराज्य • Fort Strategy • Engineering</div>
+          <h1 class="hero__title" data-reveal>Engineering Marvels of Swarajya</h1>
+          <p class="hero__subtitle" data-reveal>
+            Water, Survival, and Strategy of Shivaji Maharaj’s Forts — where rock, rain, and resilience became an
+            empire’s shield.
+          </p>
+
+          <div class="hero__cta" data-reveal>
+            <a class="btn btn--primary" href="#water">Explore</a>
+            <a class="btn btn--ghost" href="#forts">View Forts</a>
+          </div>
+
+          <div class="hero__stats" data-reveal>
+            <div class="stat">
+              <div class="stat__num" data-count="350">0</div>
+              <div class="stat__label">Rainwater Cisterns & Tanks (conceptual)</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num" data-count="5">0</div>
+              <div class="stat__label">Forts featured</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num" data-count="4">0</div>
+              <div class="stat__label">Core engineering systems</div>
+            </div>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#forts" aria-label="Scroll to forts">
+          <span class="scroll-cue__line" aria-hidden="true"></span>
+          <span class="scroll-cue__text">Scroll</span>
+        </a>
+      </section>
+
+      <section id="forts" class="section" aria-label="Forts">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title" data-reveal>Forts of Strategy & Survival</h2>
+            <p class="section__sub" data-reveal>
+              Each fort was a living system: water security, food endurance, and defensive geometry — built to withstand
+              time and siege.
+            </p>
+          </div>
+
+          <div class="forts-grid" id="fortGrid" aria-live="polite">
+            <article class="fort-card" data-fort-id="raigad" tabindex="0" role="button" aria-label="Open Raigad Fort details">
+              <img class="fort-card__img" src="https://upload.wikimedia.org/wikipedia/commons/9/93/Raigad_Fort-Rigad.JPG" alt="Raigad Fort" loading="lazy" />
+              <div class="fort-card__shade" aria-hidden="true"></div>
+              <div class="fort-card__body">
+                <h3 class="fort-card__title">Raigad Fort</h3>
+                <div class="fort-card__meta">Cisterns, protected tanks, and monsoon capture supporting long-term habitation.</div>
+                <div class="fort-card__chips"><span class="chip">Capital</span><span class="chip">Cisterns</span><span class="chip">Siege endurance</span></div>
+              </div>
+            </article>
+
+            <article class="fort-card" data-fort-id="rajgad" tabindex="0" role="button" aria-label="Open Rajgad Fort details">
+              <img class="fort-card__img" src="https://upload.wikimedia.org/wikipedia/commons/5/55/Rajgad_37.JPG" alt="Rajgad Fort" loading="lazy" />
+              <div class="fort-card__shade" aria-hidden="true"></div>
+              <div class="fort-card__body">
+                <h3 class="fort-card__title">Rajgad Fort</h3>
+                <div class="fort-card__meta">Rock-cut tanks and seasonal channels distributed across fort zones.</div>
+                <div class="fort-card__chips"><span class="chip">Rock-cut taake</span><span class="chip">Harvesting</span><span class="chip">Defensive layers</span></div>
+              </div>
+            </article>
+
+            <article class="fort-card" data-fort-id="sinhagad" tabindex="0" role="button" aria-label="Open Sinhagad Fort details">
+              <img class="fort-card__img" src="https://upload.wikimedia.org/wikipedia/commons/1/11/Sinhagad_Fort_-_Pune_-_Maharashtra_-_001.jpg" alt="Sinhagad Fort" loading="lazy" />
+              <div class="fort-card__shade" aria-hidden="true"></div>
+              <div class="fort-card__body">
+                <h3 class="fort-card__title">Sinhagad Fort</h3>
+                <div class="fort-card__meta">Cistern-based storage with protected access for garrison support.</div>
+                <div class="fort-card__chips"><span class="chip">Route control</span><span class="chip">Cisterns</span><span class="chip">Garrison support</span></div>
+              </div>
+            </article>
+
+            <article class="fort-card" data-fort-id="pratapgad" tabindex="0" role="button" aria-label="Open Pratapgad Fort details">
+              <img class="fort-card__img" src="https://upload.wikimedia.org/wikipedia/commons/0/09/Pratapgad_Fort.JPG" alt="Pratapgad Fort" loading="lazy" />
+              <div class="fort-card__shade" aria-hidden="true"></div>
+              <div class="fort-card__body">
+                <h3 class="fort-card__title">Pratapgad Fort</h3>
+                <div class="fort-card__meta">Sheltered reservoirs and rain-direction systems to protect supply.</div>
+                <div class="fort-card__chips"><span class="chip">Valley dominance</span><span class="chip">Reservoirs</span><span class="chip">Monsoon design</span></div>
+              </div>
+            </article>
+
+            <article class="fort-card" data-fort-id="torna" tabindex="0" role="button" aria-label="Open Torna Fort details">
+              <img class="fort-card__img" src="https://upload.wikimedia.org/wikipedia/commons/b/be/View_While_Climbing_Torna_Fort.jpg" alt="Torna Fort" loading="lazy" />
+              <div class="fort-card__shade" aria-hidden="true"></div>
+              <div class="fort-card__body">
+                <h3 class="fort-card__title">Torna Fort</h3>
+                <div class="fort-card__meta">High-altitude rock-cut storage relying on seasonal collection.</div>
+                <div class="fort-card__chips"><span class="chip">Early capture</span><span class="chip">High-altitude tanks</span><span class="chip">Seasonal storage</span></div>
+              </div>
+            </article>
+
+            <article class="fort-card" data-fort-id="janjira" tabindex="0" role="button" aria-label="Open Janjira Fort details">
+              <img class="fort-card__img" src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Fort_Janjira_Unconquered.JPG" alt="Janjira Fort" loading="lazy" />
+              <div class="fort-card__shade" aria-hidden="true"></div>
+              <div class="fort-card__body">
+                <h3 class="fort-card__title">Janjira Fort (Murud-Janjira)</h3>
+                <div class="fort-card__meta">Sea-fort endurance via internal freshwater wells/cisterns and protected supply stores.</div>
+                <div class="fort-card__chips"><span class="chip">Sea fort</span><span class="chip">Wells</span><span class="chip">Maritime strategy</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="water" class="section section--focus" aria-label="Water Management">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title" data-reveal>Water Management: The Fort’s Lifeline</h2>
+            <p class="section__sub" data-reveal>
+              Maratha forts treated rain as a strategic asset. Stored, filtered, protected, and distributed — ensuring
+              endurance during long sieges.
+            </p>
+          </div>
+
+          <div class="water-layout">
+            <div class="water-cards" data-reveal>
+              <article class="info-card">
+                <div class="info-card__icon" aria-hidden="true">⛰️</div>
+                <h3 class="info-card__title">Rock-cut Tanks (Taake)</h3>
+                <p class="info-card__text">
+                  Carved directly into basalt, taake reduced evaporation and resisted contamination. Many were stepped or
+                  covered for maintenance and protection.
+                </p>
+              </article>
+
+              <article class="info-card">
+                <div class="info-card__icon" aria-hidden="true">🌧️</div>
+                <h3 class="info-card__title">Rainwater Harvesting</h3>
+                <p class="info-card__text">
+                  Fort slopes, courtyards, and channels guided monsoon runoff into reservoirs — maximizing capture with
+                  minimal infrastructure.
+                </p>
+              </article>
+
+              <article class="info-card">
+                <div class="info-card__icon" aria-hidden="true">🕳️</div>
+                <h3 class="info-card__title">Underground Reservoirs</h3>
+                <p class="info-card__text">
+                  Subsurface storage stabilized temperature and improved water longevity. Access points were engineered to
+                  be defensible and discreet.
+                </p>
+              </article>
+
+              <article class="info-card">
+                <div class="info-card__icon" aria-hidden="true">🪨</div>
+                <h3 class="info-card__title">Natural Filtration</h3>
+                <p class="info-card__text">
+                  Gravity-fed flow through stone and sand layers helped reduce sediment. Some systems used settling zones
+                  before final storage.
+                </p>
+              </article>
+
+              <div class="water-explorer" data-reveal>
+                <div class="water-explorer__title">Water System Explorer</div>
+                <div class="water-explorer__controls" role="tablist" aria-label="Water systems">
+                  <button class="seg" type="button" data-water-system="rain" role="tab" aria-selected="true">Rain Capture</button>
+                  <button class="seg" type="button" data-water-system="taake" role="tab" aria-selected="false">Taake</button>
+                  <button class="seg" type="button" data-water-system="settling" role="tab" aria-selected="false">Settling</button>
+                  <button class="seg" type="button" data-water-system="reservoir" role="tab" aria-selected="false">Reservoir</button>
+                  <button class="seg" type="button" data-water-system="filtration" role="tab" aria-selected="false">Filtration</button>
+                </div>
+                <div class="water-explorer__panel" id="waterPanel" role="tabpanel" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="water-diagram" data-reveal>
+              <div class="water-diagram__frame">
+                <div class="water-diagram__title">Monsoon Capture → Storage → Distribution</div>
+                <svg
+                  class="water-svg"
+                  viewBox="0 0 900 520"
+                  role="img"
+                  aria-label="Animated diagram of water flow: rain to channels to tanks to reservoirs"
+                >
+                  <defs>
+                    <linearGradient id="gold" x1="0" x2="1">
+                      <stop offset="0" stop-color="#ffcc66" />
+                      <stop offset="1" stop-color="#d4a037" />
+                    </linearGradient>
+                    <linearGradient id="water" x1="0" x2="1">
+                      <stop offset="0" stop-color="#5ecbff" stop-opacity="0.9" />
+                      <stop offset="1" stop-color="#2e8dff" stop-opacity="0.8" />
+                    </linearGradient>
+                    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+                      <feMerge>
+                        <feMergeNode in="coloredBlur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <rect x="18" y="18" width="864" height="484" rx="22" fill="rgba(0,0,0,0.25)" stroke="rgba(212,160,55,0.35)" />
+
+                  <g opacity="0.95">
+                    <path d="M120 140 C 240 80, 330 80, 430 140" stroke="url(#gold)" stroke-width="4" fill="none" />
+                    <path d="M470 140 C 570 80, 660 80, 780 140" stroke="url(#gold)" stroke-width="4" fill="none" />
+
+                    <text x="140" y="95" fill="rgba(255,255,255,0.85)" font-size="18" font-family="Inter">Rainfall</text>
+                    <text x="360" y="95" fill="rgba(255,255,255,0.85)" font-size="18" font-family="Inter">Channels</text>
+                    <text x="665" y="95" fill="rgba(255,255,255,0.85)" font-size="18" font-family="Inter">Catchment</text>
+                  </g>
+
+                  <g>
+                    <path
+                      id="flowPath"
+                      d="M135 160 C 220 220, 250 240, 310 260 C 390 290, 410 340, 460 360 C 520 385, 595 360, 650 330 C 715 295, 750 295, 785 320"
+                      stroke="url(#water)"
+                      stroke-width="10"
+                      fill="none"
+                      stroke-linecap="round"
+                      filter="url(#glow)"
+                      opacity="0.65"
+                    />
+
+                    <path
+                      d="M135 160 C 220 220, 250 240, 310 260 C 390 290, 410 340, 460 360 C 520 385, 595 360, 650 330 C 715 295, 750 295, 785 320"
+                      stroke="rgba(255,255,255,0.25)"
+                      stroke-width="2"
+                      fill="none"
+                      stroke-linecap="round"
+                    />
+                  </g>
+
+                  <g>
+                    <rect x="85" y="165" width="130" height="88" rx="16" fill="rgba(8,8,10,0.6)" stroke="rgba(212,160,55,0.55)" />
+                    <clipPath id="taakeClip"><rect x="85" y="165" width="130" height="88" rx="16" /></clipPath>
+                    <rect id="taakeFill" x="85" y="231" width="130" height="22" fill="url(#water)" opacity="0.55" clip-path="url(#taakeClip)" />
+                    <g clip-path="url(#taakeClip)" opacity="0.85">
+                      <path id="taakeWave" d="" fill="rgba(255,255,255,0.18)"></path>
+                    </g>
+                    <text x="105" y="197" fill="rgba(255,255,255,0.92)" font-size="16" font-family="Cinzel">Taake</text>
+                    <text x="105" y="222" fill="rgba(255,255,255,0.72)" font-size="13" font-family="Inter">Rock-cut tank</text>
+
+                    <rect x="340" y="310" width="170" height="98" rx="16" fill="rgba(8,8,10,0.6)" stroke="rgba(212,160,55,0.55)" />
+                    <clipPath id="settlingClip"><rect x="340" y="310" width="170" height="98" rx="16" /></clipPath>
+                    <rect id="settlingFill" x="340" y="386" width="170" height="22" fill="url(#water)" opacity="0.42" clip-path="url(#settlingClip)" />
+                    <g clip-path="url(#settlingClip)" opacity="0.85">
+                      <path id="settlingWave" d="" fill="rgba(255,255,255,0.16)"></path>
+                    </g>
+                    <text x="360" y="343" fill="rgba(255,255,255,0.92)" font-size="16" font-family="Cinzel">Settling Zone</text>
+                    <text x="360" y="368" fill="rgba(255,255,255,0.72)" font-size="13" font-family="Inter">Sediment control</text>
+
+                    <rect x="660" y="310" width="190" height="98" rx="16" fill="rgba(8,8,10,0.6)" stroke="rgba(212,160,55,0.55)" />
+                    <clipPath id="reservoirClip"><rect x="660" y="310" width="190" height="98" rx="16" /></clipPath>
+                    <rect id="reservoirFill" x="660" y="388" width="190" height="20" fill="url(#water)" opacity="0.58" clip-path="url(#reservoirClip)" />
+                    <g clip-path="url(#reservoirClip)" opacity="0.9">
+                      <path id="reservoirWave" d="" fill="rgba(255,255,255,0.20)"></path>
+                    </g>
+                    <text x="680" y="343" fill="rgba(255,255,255,0.92)" font-size="16" font-family="Cinzel">Reservoir</text>
+                    <text x="680" y="368" fill="rgba(255,255,255,0.72)" font-size="13" font-family="Inter">Protected storage</text>
+                  </g>
+
+                  <g id="droplets" opacity="0.95"></g>
+                </svg>
+              </div>
+
+              <div class="water-sim" data-reveal>
+                <div class="water-sim__row">
+                  <div class="water-sim__title">Live Water-System Simulation</div>
+                  <div class="water-sim__actions">
+                    <button class="sim-btn" id="simToggle" type="button" aria-pressed="false">Play</button>
+                    <button class="sim-btn sim-btn--ghost" id="simReset" type="button">Reset</button>
+                    <button class="sim-btn sim-btn--ghost" id="cinematicOpen" type="button">Cinematic View</button>
+                  </div>
+                </div>
+                <div class="water-sim__controls">
+                  <label class="sim-control">
+                    <div class="sim-control__label">Rain intensity</div>
+                    <input id="rainSlider" class="sim-control__range" type="range" min="0" max="100" value="65" />
+                  </label>
+                  <div class="sim-readouts" aria-label="Storage readouts">
+                    <div class="readout"><span class="readout__k">Taake</span><span class="readout__v" id="rTaake">--%</span></div>
+                    <div class="readout"><span class="readout__k">Settling</span><span class="readout__v" id="rSettling">--%</span></div>
+                    <div class="readout"><span class="readout__k">Reservoir</span><span class="readout__v" id="rReservoir">--%</span></div>
+                  </div>
+                </div>
+                <div class="water-sim__hint">Adjust rain and watch capture, transfer, and storage levels respond in real time.</div>
+              </div>
+
+              <div class="water-diagram__notes">
+                <div class="note">
+                  <div class="note__title">Design intelligence</div>
+                  <div class="note__text">Gravity was the engine; stone was the container; secrecy was the defense.</div>
+                </div>
+                <div class="note">
+                  <div class="note__title">Survival outcome</div>
+                  <div class="note__text">Reliable water storage enabled long occupation, resistance, and rapid mobilization.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="food" class="section" aria-label="Food Storage">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title" data-reveal>Food Storage: Endurance by Design</h2>
+            <p class="section__sub" data-reveal>
+              Siege survival required disciplined storage. Granaries, ventilation, and underground protection kept supplies
+              secure.
+            </p>
+          </div>
+
+          <div class="split">
+            <div class="split__media" data-reveal>
+              <img
+                class="media-img"
+                src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1800&q=80"
+                alt="Stone architecture texture"
+                loading="lazy"
+              />
+              <div class="media-overlay" aria-hidden="true"></div>
+            </div>
+
+            <div class="split__content" data-reveal>
+              <div class="pill">Kothar • Underground systems • Preservation</div>
+              <h3 class="split__title">Granaries (Kothar) & Secure Stores</h3>
+              <div class="checklist">
+                <div class="check">
+                  <div class="check__mark" aria-hidden="true"></div>
+                  <div class="check__text">Thick stone walls to regulate temperature and humidity.</div>
+                </div>
+                <div class="check">
+                  <div class="check__mark" aria-hidden="true"></div>
+                  <div class="check__text">Raised platforms and controlled openings to reduce dampness and pests.</div>
+                </div>
+                <div class="check">
+                  <div class="check__mark" aria-hidden="true"></div>
+                  <div class="check__text">Underground storage for concealment and climate stability.</div>
+                </div>
+                <div class="check">
+                  <div class="check__mark" aria-hidden="true"></div>
+                  <div class="check__text">Distributed caches to prevent total loss during attack.</div>
+                </div>
+              </div>
+
+              <div class="callout">
+                <div class="callout__title">Protection from weather & enemies</div>
+                <div class="callout__text">
+                  Narrow access, defensible corridors, and compartmentalized rooms reduced vulnerability while maintaining
+                  quick provisioning.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="timeline" class="section" aria-label="Timeline">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title" data-reveal>Timeline of a Vision</h2>
+            <p class="section__sub" data-reveal>
+              A short arc of key moments that shaped Swarajya’s rise.
+            </p>
+          </div>
+
+          <div class="timeline" data-reveal>
+            <div class="timeline__track" id="timelineTrack">
+              <div class="timepoint">
+                <div class="timepoint__year">1630</div>
+                <div class="timepoint__dot" aria-hidden="true"></div>
+                <div class="timepoint__text">Birth of Shivaji Maharaj at Shivneri Fort</div>
+              </div>
+              <div class="timepoint">
+                <div class="timepoint__year">1645</div>
+                <div class="timepoint__dot" aria-hidden="true"></div>
+                <div class="timepoint__text">Early fort initiative begins (Torna captured, traditionally dated to 1645)</div>
+              </div>
+              <div class="timepoint">
+                <div class="timepoint__year">1646</div>
+                <div class="timepoint__dot" aria-hidden="true"></div>
+                <div class="timepoint__text">Raigad and surrounding strongholds developed as administrative cores</div>
+              </div>
+              <div class="timepoint">
+                <div class="timepoint__year">1656</div>
+                <div class="timepoint__dot" aria-hidden="true"></div>
+                <div class="timepoint__text">Javli campaign consolidates the hill-fort network and supply routes</div>
+              </div>
+              <div class="timepoint">
+                <div class="timepoint__year">1659</div>
+                <div class="timepoint__dot" aria-hidden="true"></div>
+                <div class="timepoint__text">Battle of Pratapgad strengthens Swarajya’s defensive strategy</div>
+              </div>
+              <div class="timepoint">
+                <div class="timepoint__year">1660</div>
+                <div class="timepoint__dot" aria-hidden="true"></div>
+                <div class="timepoint__text">Panhala siege era highlights the importance of water & food reserves</div>
+              </div>
+              <div class="timepoint">
+                <div class="timepoint__year">1664</div>
+                <div class="timepoint__dot" aria-hidden="true"></div>
+                <div class="timepoint__text">Naval and coastal fortification emphasis expands strategic depth</div>
+              </div>
+              <div class="timepoint">
+                <div class="timepoint__year">1666</div>
+                <div class="timepoint__dot" aria-hidden="true"></div>
+                <div class="timepoint__text">Escape from Agra becomes a turning point for resilience and statecraft</div>
+              </div>
+              <div class="timepoint">
+                <div class="timepoint__year">1670</div>
+                <div class="timepoint__dot" aria-hidden="true"></div>
+                <div class="timepoint__text">Major fort recoveries and rapid campaigns re-energize Swarajya</div>
+              </div>
+              <div class="timepoint">
+                <div class="timepoint__year">1674</div>
+                <div class="timepoint__dot" aria-hidden="true"></div>
+                <div class="timepoint__text">Coronation at Raigad formalizes the Maratha Empire</div>
+              </div>
+              <div class="timepoint">
+                <div class="timepoint__year">1680</div>
+                <div class="timepoint__dot" aria-hidden="true"></div>
+                <div class="timepoint__text">Death of Shivaji Maharaj — the fort system remains the backbone of resistance</div>
+              </div>
+            </div>
+            <div class="timeline__hint">Drag / scroll horizontally</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="map" class="section" aria-label="Interactive Map">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title" data-reveal>Interactive Fort Map</h2>
+            <p class="section__sub" data-reveal>
+              Explore major forts across Maharashtra. Click a marker to view its engineering highlights.
+            </p>
+          </div>
+
+          <div class="map-wrap" data-reveal>
+            <div id="leafletMap" class="map"></div>
+            <div class="map-panel" id="mapPanel" aria-live="polite">
+              <div class="map-panel__title">Select a fort</div>
+              <div class="map-panel__text">Click a marker to view details.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="section" aria-label="Gallery">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title" data-reveal>Gallery</h2>
+            <p class="section__sub" data-reveal>
+              Fort walls, water tanks, stone corridors — textures of intelligence.
+            </p>
+          </div>
+
+          <div class="gallery-grid" id="galleryGrid" data-reveal>
+            <figure class="gallery-item" data-gallery-index="0" tabindex="0" role="button" aria-label="Open gallery image">
+              <img class="gallery-item__img" src="https://upload.wikimedia.org/wikipedia/commons/5/55/Rajgad_37.JPG" alt="Fort ridges and layered defenses" loading="lazy" />
+              <figcaption class="gallery-item__cap">Fort ridges and layered defenses</figcaption>
+            </figure>
+            <figure class="gallery-item" data-gallery-index="1" tabindex="0" role="button" aria-label="Open gallery image">
+              <img class="gallery-item__img" src="https://upload.wikimedia.org/wikipedia/commons/9/93/Raigad_Fort-Rigad.JPG" alt="Basalt textures — the fort’s living skin" loading="lazy" />
+              <figcaption class="gallery-item__cap">Basalt textures — the fort’s living skin</figcaption>
+            </figure>
+            <figure class="gallery-item" data-gallery-index="2" tabindex="0" role="button" aria-label="Open gallery image">
+              <img class="gallery-item__img" src="https://upload.wikimedia.org/wikipedia/commons/1/11/Sinhagad_Fort_-_Pune_-_Maharashtra_-_001.jpg" alt="Monsoon clouds over a hill fort silhouette" loading="lazy" />
+              <figcaption class="gallery-item__cap">Monsoon clouds over a hill fort silhouette</figcaption>
+            </figure>
+            <figure class="gallery-item" data-gallery-index="3" tabindex="0" role="button" aria-label="Open gallery image">
+              <img class="gallery-item__img" src="https://upload.wikimedia.org/wikipedia/commons/0/09/Pratapgad_Fort.JPG" alt="Stone corridors and strategic elevation" loading="lazy" />
+              <figcaption class="gallery-item__cap">Stone corridors and strategic elevation</figcaption>
+            </figure>
+            <figure class="gallery-item" data-gallery-index="4" tabindex="0" role="button" aria-label="Open gallery image">
+              <img class="gallery-item__img" src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Entrance_Torna_Fort.JPG" alt="Reservoir mood — water as strategy" loading="lazy" />
+              <figcaption class="gallery-item__cap">Reservoir mood — water as strategy</figcaption>
+            </figure>
+            <figure class="gallery-item" data-gallery-index="5" tabindex="0" role="button" aria-label="Open gallery image">
+              <img class="gallery-item__img" src="https://upload.wikimedia.org/wikipedia/commons/5/55/Rajgad_37.JPG" alt="Night watch — endurance and vigilance" loading="lazy" />
+              <figcaption class="gallery-item__cap">Night watch — endurance and vigilance</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__left">
+          <div class="footer__title">जय भवानी, जय शिवाजी</div>
+          <div class="footer__sub">A premium, modern tribute to Maratha architectural intelligence.</div>
+        </div>
+        <div class="footer__right">
+          <a class="footer__link" href="#hero">Back to top</a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="fortModal" aria-label="Fort details">
+      <div class="modal__backdrop" data-modal-close></div>
+      <div class="modal__panel" role="document">
+        <button class="modal__close" type="button" data-modal-close aria-label="Close">×</button>
+        <div class="modal__media" id="modalMedia"></div>
+        <div class="modal__body">
+          <div class="modal__kicker" id="modalKicker"></div>
+          <h3 class="modal__title" id="modalTitle"></h3>
+          <p class="modal__text" id="modalText"></p>
+          <div class="modal__chips" id="modalChips"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Gallery preview">
+      <div class="lightbox__backdrop" data-lightbox-close></div>
+      <div class="lightbox__panel" role="document">
+        <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close">×</button>
+        <img class="lightbox__img" id="lightboxImg" alt="" />
+        <div class="lightbox__caption" id="lightboxCaption"></div>
+      </div>
+    </dialog>
+
+    <dialog class="cinematic" id="cinematicDialog" aria-label="Cinematic water experience">
+      <div class="cinematic__panel" role="document">
+        <div class="cinematic__top">
+          <div class="cinematic__title">Cinematic Water System</div>
+          <button class="cinematic__close" type="button" id="cinematicClose" aria-label="Close">×</button>
+        </div>
+        <div class="cinematic__body">
+          <div class="cinematic__stage" id="cinematicStage"></div>
+          <div class="cinematic__controls">
+            <button class="sim-btn" type="button" id="cinematicPlay">Play / Pause</button>
+            <label class="sim-control cinematic__slider">
+              <div class="sim-control__label">Rain intensity</div>
+              <input class="sim-control__range" type="range" id="cinematicRain" min="0" max="100" value="65" />
+            </label>
+            <div class="cinematic__hint">Fullscreen exhibit mode. Press Play and adjust rain to see the fort’s lifeline react.</div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <audio id="ambience" preload="none" loop></audio>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
